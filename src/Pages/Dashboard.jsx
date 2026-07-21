@@ -1,9 +1,13 @@
-import DashboardApplicationCard from "../Components/ApplicationCard"
+import { useState } from "react"
+import DashboardApplicationCard from "../Components/DashboardApplicationCard"
 import DashboardStatsCards from "../Components/DashboardStatsCards"
 import Navbar from "../Components/Navbar"
 
 function Dashboard()
 {
+    // const[IsModalOpen,setModalOpen]=useState(false)
+
+
     return <div className="bg-sky-900 h-[87%] w-full p-5">
         {/* <Navbar /> */}
 
@@ -17,9 +21,9 @@ function Dashboard()
         <p className="text-slate-300 text-lg font-medium">Recent Appliactions</p>
 
         <div className="w-full flex flex-col gap-4 px-4 mt-5">
-            <ApplicationCard />
-            <ApplicationCard />
-            <ApplicationCard />
+            <DashboardApplicationCard />
+            <DashboardApplicationCard />
+            <DashboardApplicationCard />
         </div>
         
     </div>
