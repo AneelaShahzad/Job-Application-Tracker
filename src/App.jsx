@@ -9,12 +9,17 @@ import DeleteApp from "./Components/DeleteApp";
 
 import {Route,Routes} from 'react-router-dom'
 import Error from "./Pages/Error";
+import { useState } from "react";
 
 function App()
 {
+  const[IsModalOpen,SetIsModalOpen]=useState(false)
+
+
+
   console.log('hello')
-  return <div className="width-screen h-screen">
-  <Navbar />
+  return <div className="w-screen h-screen">
+  <Navbar SetIsModalOpen={SetIsModalOpen}/>
 
 
   {/* <Modal/> */}
@@ -30,6 +35,11 @@ function App()
     
 
   </Routes>
+
+
+  {IsModalOpen && (<Modal>
+      <AddApp SetIsModalOpen={SetIsModalOpen} />
+    </Modal>)}
 
   </div>
 }

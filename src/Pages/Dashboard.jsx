@@ -31,7 +31,7 @@ function Dashboard()
         }
     ];
 
-    console.log(AppData.length)
+    // console.log(AppData.length)
 
     return <div className="bg-sky-900 h-[87%] w-full p-5">
         <div className="w-full h-[25%] flex flex-row gap-5 justify-center mt-7 mb-6">

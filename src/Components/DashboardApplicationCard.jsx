@@ -11,10 +11,10 @@ function DashboardApplicationCard(props)
         bg_clr_status='bg-slate-600'
 
 
-    console.log(bg_clr_status)
+    // console.log(bg_clr_status)
     
 
-    console.log(props.role)
+    // console.log(props.role)
     return <div className="h-1/3 bg-slate-300 flex flex-row p-3 rounded-md">
         
         <div className="w-[90%]">

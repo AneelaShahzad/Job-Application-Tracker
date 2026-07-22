@@ -1,7 +1,8 @@
 import {Plus} from 'lucide-react'
 import { NavLink  } from 'react-router-dom'
-function Navbar()
+function Navbar(props)
 {
+
     return <div className="w-full h-[13%] p-6 bg-sky-900 flex flex-row text-slate-300 font-medium text-lg border-b border-gray-400">
         <div className="w-[80%] h-full">
             <ul className="h-full flex flex-row gap-5 items-center">
@@ -11,7 +12,10 @@ function Navbar()
             </ul>
         </div>
         <div className="w-[20%] h-full flex flex-row items-center">
-            <button className="bg-slate-300 text-blue-950 h-1/2 rounded-md flex flex-row items-center p-4"><Plus className="text-blue-950"/> Add Application</button>
+            <button 
+            onClick={()=>{props.SetIsModalOpen(true)}}
+            className="bg-slate-300 text-blue-950 h-1/2 rounded-md flex flex-row items-center p-4"><Plus className="text-blue-950"/>
+             Add Application</button>
         </div>
     </div>
 }
