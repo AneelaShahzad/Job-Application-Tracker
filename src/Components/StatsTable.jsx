@@ -1,11 +1,10 @@
 function StatsTable(props)
 {
     return <div className=" h-[17%] flex flex-row gap-10">
-       <p className="w-1/5 text-slate-100 text-xl p-2">{props.value}</p>
+       <p className="w-1/5 text-slate-100 text-xl p-2">{props.stats_name}</p>
        <div className="w-full">
-            <div className={`bg-slate-50 h-full ${props.width} text-right p-3 text-sky-900 font-bold`}>{props.wval}%</div>
+            <div style={{ width:`${props.stats_width_val}%` }} className={`bg-slate-50 h-full text-right p-0 text-sky-900 font-bold`}>{props.stats_width_val}%</div>
        </div>
-       {/* <div className={`bg-slate-50 h-full ${props.width} text-right p-3 text-sky-900 font-bold`}>{props.wval}%</div> */}
     </div>
 }
 export default StatsTable
