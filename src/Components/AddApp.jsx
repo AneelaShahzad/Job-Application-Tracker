@@ -15,6 +15,7 @@ function AddApp(props) {
 
   const [new_app_state,set_new_app_state]=useState(new_app_obj)
   const [AppData,setAppData] = useContext(App_context)
+  const [IsInvalid,SetIsInvalid]=useState(false)
 
 
 
@@ -23,10 +24,23 @@ function AddApp(props) {
     e.preventDefault();
     console.log('save clicked')
 
+
+    new_app_state.role.trim()
+    new_app_state.company_name.trim()
+    new_app_state.appliedDate.trim()
+    if(new_app_state.company_name==='' || new_app_state.role==='' || new_app_state.appliedDate==='')
+    {
+      console.log('sharam kr bhai')
+      SetIsInvalid(true)
+      return;
+    }
+    SetIsInvalid(false)
+
     const newApplication = {
     ...new_app_state,
     id: AppData.length + 1
     };
+  
 
 
 
@@ -47,7 +61,10 @@ function AddApp(props) {
 
 
 
-  return (
+  return (<>
+    {IsInvalid && (
+      <h2 className="text-red-400 text-3xl font-bold text-center text-shadow-2xs text-shadow-black">Please fill all required fields.</h2>)}
+
       <form onSubmit={handleSaveBtn}
       className="flex flex-col gap-5 p-7 text-blue-900 text-md font-xl">
       <h2 className="text-2xl font-bold text-sky-900">
@@ -138,6 +155,7 @@ function AddApp(props) {
         </button>
       </div>
       </form>
+      </>
   );
 }
 

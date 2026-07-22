@@ -1,18 +1,37 @@
 import {ArrowLeft} from "lucide-react"
 import DashboardStatsCards from "../Components/DashboardStatsCards";
+import { useParams ,Link } from "react-router-dom";
+import { useContext } from "react";
+import { App_context } from "../Contexts/applicationContext";
 function ApplicationDetails()
 {
+    let {id}=useParams();
+    console.log(id)
+    id=Number(id)
+    const [AppData,setAppData] = useContext(App_context)
+
+    let req_app=AppData.find((e)=>{ return e.id===id})
+    // console.log(req_app.company_name[0])
+
+    console.log(id);
+console.log(AppData);
+console.log(req_app);
+
+
+
+
+
     return <div className="bg-sky-900 h-full w-full p-6">
-
+        <Link to="/applications">
         <div className="flex flex-row gap-4 h-[7%] text-slate-200"><ArrowLeft/> Back to applications</div>
-
+        </Link>
         <div className="w-full flex flex-row gap-10 h-[11%] px-4 mt-2">
 
-            <div className="bg-sky-300  h-full w-1/20 text-3xl font-bold text-sky-900 rounded-2xl flex justify-center items-center">G</div>
+            <div className="bg-sky-300  h-full w-1/20 text-3xl font-bold text-sky-900 rounded-2xl flex justify-center items-center">{req_app.company_name[0]}</div>
 
             <div className=" w-19/20 flex flex-col justify-evenly">
-                <p className="text-3xl text-white font-bold">Google</p>
-                <p className="text-1xl text-white font-md">Software Engineer Intern</p>
+                <p className="text-3xl text-white font-bold">{req_app.company_name}</p>
+                <p className="text-1xl text-white font-md">{req_app.role}</p>
             </div>
         </div>
 
@@ -31,7 +50,7 @@ function ApplicationDetails()
 
             <div className="bg-slate-300 text-sky-900 h-full rounded-2xl w-[38%] p-6 flex flex-col justify-center gap-3">
                 <p className="text-2xl font-md">Date Applied</p>
-                <p className="text-2xl font-bold">Jul 15, 2026</p>
+                <p className="text-2xl font-bold">{req_app.appliedDate}</p>
             </div>
             
         </div>
@@ -40,7 +59,7 @@ function ApplicationDetails()
         <p className="text-slate-300 pl-50 mt-5 text-lg">Notes</p>
         <div className="w-full flex flex-row justify-center py-3">
             {/* <p>Notes</p> */}
-            <textarea cols={10} rows={5} className="w-[68%] border border-gray-200 outline-none text-slate-50 p-3"></textarea>
+            <textarea defaultValue={req_app.notes} cols={10} rows={5} className="w-[68%] border border-gray-200 outline-none text-slate-50 p-3"></textarea>
         </div>
 
 

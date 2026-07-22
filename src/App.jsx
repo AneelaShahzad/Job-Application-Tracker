@@ -29,7 +29,7 @@ function App()
   <Routes>
     <Route path='/' element={<Dashboard/>} />
     <Route path='/applications' element={<Applications/>} />
-    <Route path='/ApplicationDetails' element={<ApplicationDetails/>} />
+    <Route path='/applicationdetails/:id' element={<ApplicationDetails/>} />
     <Route path='/Statistics' element={<Statistics/>} />
     <Route path='*' element={<Error/>}/>
     
