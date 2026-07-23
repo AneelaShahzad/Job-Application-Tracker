@@ -15,11 +15,17 @@ function App()
 {
   const[IsModalOpen,SetIsModalOpen]=useState(false)
 
+  const showNavbar = !location.pathname.startsWith("/applicationdetails");
+
 
 
   console.log('hello')
   return <div className="w-screen h-screen">
-  <Navbar SetIsModalOpen={SetIsModalOpen}/>
+
+  {/* <Navbar SetIsModalOpen={SetIsModalOpen}/> */}
+  {showNavbar && (
+        <Navbar SetIsModalOpen={SetIsModalOpen} />
+      )}
 
 
   {/* <Modal/> */}

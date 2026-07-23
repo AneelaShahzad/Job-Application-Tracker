@@ -44,7 +44,7 @@ function Applications()
 
 
 
-    return <div className="bg-sky-900 h-[87%] w-full p-8">
+    return <div className="bg-sky-900 min-h-[87%] w-full p-8">
         {/* <AppDropDownPortion/> */}
 
         <div className=" flex flex-col gap-5">
