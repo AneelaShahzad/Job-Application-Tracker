@@ -1,24 +1,74 @@
-import {ArrowLeft} from "lucide-react"
+import {ArrowLeft, X} from "lucide-react"
 import DashboardStatsCards from "../Components/DashboardStatsCards";
 import { useParams ,Link } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { App_context } from "../Contexts/applicationContext";
+import { useNavigate } from "react-router-dom";
 function ApplicationDetails()
 {
+    const navigate = useNavigate();
+
     let {id}=useParams();
     console.log(id)
     id=Number(id)
+
     const [AppData,setAppData] = useContext(App_context)
 
     let req_app=AppData.find((e)=>{ return e.id===id})
-    // console.log(req_app.company_name[0])
 
-    console.log(id);
-console.log(AppData);
-console.log(req_app);
+    const [editObj, seteditObj] = useState({
+    id: req_app.id,
+    company_name: req_app.company_name,
+    role: req_app.role,
+    appliedDate: req_app.appliedDate,
+    status: req_app.status,
+    notes: req_app.notes
+    });
 
+    const handleEditStatus=(e)=>{
+        console.log('editing status',e.target.value);
+        // editesAppObj.status=e.target.value
+        seteditObj((prev)=>({
+            ...prev,
+            status: e.target.value
+        }))
 
+    }
+    const handleEditNotes=(e)=>{
+        console.log('editing notes',e.target.value);
+        // editesAppObj.notes=e.target.value
+        seteditObj((prev)=>({
+            ...prev,
+            notes : e.target.value
+        }))
+    }
 
+    function saveChanges(){
+        console.log('save button clicked')
+        let updatedArr=AppData.map((e)=>
+            {
+            if(e.id===editObj.id) {return editObj}
+            return e;
+            }
+        )
+        setAppData(updatedArr)
+        navigate(-1)
+    }
+    
+    function handleDelete(){
+        console.log('deleteig')
+        const updatedArr = AppData.filter((app) => app.id !== id);
+        // console.log(updatedArr)
+
+        let n=1;
+        for(let c of updatedArr){
+            c.id = n
+            n++;
+        }
+        // console.log(updatedArr)
+        setAppData(updatedArr);
+        navigate(-1)
+    }
 
 
     return <div className="bg-sky-900 h-full w-full p-6">
@@ -40,10 +90,12 @@ console.log(req_app);
 
             <div className="text-sky-900 bg-slate-300 h-full rounded-2xl w-[38%] p-10 flex flex-col justify-center gap-3">
                 <p className="text-2xl font-md">Status</p>
-                <select className="bg-sky-900 outline-none text-slate-50 p-3 font-bold rounded-md">
+                <select value={editObj.status}
+                onChange={(e)=>{handleEditStatus(e)}}
+                className="bg-sky-900 outline-none text-slate-50 p-3 font-bold rounded-md">
                     <option value='Interview'>Interview</option>
                     <option value='Applied'>Applied</option>
-                    <option value='Offer'>Offer</option>
+                    <option value='Offered'>Offered</option>
                     <option value='Rejected'>Rejected</option>
                 </select>
             </div>
@@ -59,14 +111,17 @@ console.log(req_app);
         <p className="text-slate-300 pl-50 mt-5 text-lg">Notes</p>
         <div className="w-full flex flex-row justify-center py-3">
             {/* <p>Notes</p> */}
-            <textarea defaultValue={req_app.notes} cols={10} rows={5} className="w-[68%] border border-gray-200 outline-none text-slate-50 p-3"></textarea>
+            <textarea onChange={(e)=>{handleEditNotes(e)}}
+            value={editObj.notes} cols={10} rows={5} className="w-[68%] border border-gray-200 outline-none text-slate-50 p-3"></textarea>
         </div>
 
 
 
         <div className="h-2/25 w-full flex flex-row justify-center gap-4 px-7 mt-5">
-            <button className="h-full w-[60%] bg-blue-500 text-slate-50 font-bold rounded-md">Save Changes</button>
-            <button className="h-full w-[10%] bg-red-700 font-bold text-red-300 border border-red-300 rounded-md">Delete</button>
+            <button onClick={saveChanges}
+            className="h-full w-[60%] bg-blue-500 text-slate-50 font-bold rounded-md">Save Changes</button>
+            <button onClick={handleDelete}
+            className="h-full w-[10%] bg-red-700 font-bold text-red-300 border border-red-300 rounded-md">Delete</button>
         </div>
 
 
