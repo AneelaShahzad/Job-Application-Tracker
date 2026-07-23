@@ -38,7 +38,19 @@ function ApplicationContext(props)
         }
     ]
 
-    const [AppData,setAppData] = useState(app_data_array);
+    const [AppData,setAppData] = useState(() => {
+    const savedData = localStorage.getItem("applications");
+
+    if (savedData) {
+        return JSON.parse(savedData);
+    }
+
+    return app_data_array;
+    });
+
+    useEffect(() => {
+    localStorage.setItem("applications", JSON.stringify(AppData));
+    }, [AppData]);
 
 
 

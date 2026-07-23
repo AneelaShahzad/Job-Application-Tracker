@@ -12,7 +12,7 @@ function DashboardApplicationCard(props)
         bg_clr_status='bg-slate-600'
 
 
-    console.log(props.appID)
+    // console.log(props.appID)
     
 
     // console.log(props.role)

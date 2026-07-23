@@ -79,9 +79,17 @@ function Applications()
 
         <div className="w-full flex flex-col gap-4  mt-8 p-1">
 
-            {sortedData.map((p)=>{
+            {/* {sortedData.map((p)=>{
                 return <DashboardApplicationCard key={p.id} appID={p.id} company_name={p.company_name} appliedDate={p.appliedDate} role={p.role} status={p.status} notes={p.notes}/>
-            })}
+            })} */}
+            {
+            sortedData.length === 0 ? (
+            <p className="text-2xl text-slate-300 p-1">No applications found.</p>
+            ) : (
+            sortedData.map((p)=>{
+                return <DashboardApplicationCard key={p.id} appID={p.id} company_name={p.company_name} appliedDate={p.appliedDate} role={p.role} status={p.status} notes={p.notes}/>
+            }))
+}
 
         </div>
     </div>
