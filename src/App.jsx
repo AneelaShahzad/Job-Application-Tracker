@@ -26,6 +26,7 @@ function App()
   {showNavbar && (
         <Navbar SetIsModalOpen={SetIsModalOpen} />
       )}
+      adding another commitment nothing else
 
 
   {/* <Modal/> */}
