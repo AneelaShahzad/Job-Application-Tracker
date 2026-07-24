@@ -38,7 +38,8 @@ function AddApp(props) {
 
     const newApplication = {
     ...new_app_state,
-    id: AppData.length + 1
+    // id: AppData.length + 1
+    id: Date.now()
     };
   
 

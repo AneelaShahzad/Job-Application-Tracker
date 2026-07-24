@@ -7,7 +7,7 @@ import Modal from "./Components/Modal";
 import AddApp from "./Components/AddApp";
 import DeleteApp from "./Components/DeleteApp";
 
-import {Route,Routes} from 'react-router-dom'
+import {Route,Routes, useLocation} from 'react-router-dom'
 import Error from "./Pages/Error";
 import { useState } from "react";
 
@@ -15,7 +15,8 @@ function App()
 {
   const[IsModalOpen,SetIsModalOpen]=useState(false)
 
-  const showNavbar = !location.pathname.startsWith("/applicationdetails");
+  const location = useLocation();
+  const showNavbar = !location.pathname.startsWith("/applicationdetails/");
 
 
 
@@ -26,7 +27,7 @@ function App()
   {showNavbar && (
         <Navbar SetIsModalOpen={SetIsModalOpen} />
       )}
-      adding another commitment nothing else
+      
 
 
   {/* <Modal/> */}

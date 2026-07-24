@@ -3,7 +3,7 @@ import DashboardStatsCards from "../Components/DashboardStatsCards";
 import { useParams ,Link } from "react-router-dom";
 import { useContext, useState } from "react";
 import { App_context } from "../Contexts/applicationContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate , Navigate} from "react-router-dom";
 function ApplicationDetails()
 {
     const navigate = useNavigate();
@@ -15,6 +15,10 @@ function ApplicationDetails()
     const [AppData,setAppData] = useContext(App_context)
 
     let req_app=AppData.find((e)=>{ return e.id===id})
+
+    if (!req_app) {
+    return <Navigate to="/applications" />;
+}
 
     const [editObj, seteditObj] = useState({
     id: req_app.id,
@@ -52,7 +56,7 @@ function ApplicationDetails()
             }
         )
         setAppData(updatedArr)
-        navigate(-1)
+        navigate("/applications");
     }
     
     function handleDelete(){
@@ -60,14 +64,15 @@ function ApplicationDetails()
         const updatedArr = AppData.filter((app) => app.id !== id);
         // console.log(updatedArr)
 
-        let n=1;
-        for(let c of updatedArr){
-            c.id = n
-            n++;
-        }
+        // let n=1;
+        // for(let c of updatedArr){
+        //     c.id = n
+        //     n++;
+        // }
         // console.log(updatedArr)
         setAppData(updatedArr);
-        navigate(-1)
+        // navigate(-1)
+        navigate("/applications");
     }
 
 
