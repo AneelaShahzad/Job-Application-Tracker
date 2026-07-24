@@ -19,10 +19,10 @@ function Statistics()
             a=a+1;
     }
 
-    let a_per=(a/AppData.length)*100;
-    let i_per=(i/AppData.length)*100;
-    let r_per=(r/AppData.length)*100;
-    let o_per=(o/AppData.length)*100;
+    let a_per= AppData.length === 0 ? 0 : (a/AppData.length)*100;
+    let i_per= AppData.length === 0 ? 0 : (i/AppData.length)*100;
+    let r_per= AppData.length === 0 ? 0 : (r/AppData.length)*100;
+    let o_per= AppData.length === 0 ? 0 : (o/AppData.length)*100;
 
     let stats_arr=[
         {

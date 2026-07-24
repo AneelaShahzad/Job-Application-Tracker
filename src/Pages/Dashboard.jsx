@@ -46,9 +46,16 @@ function Dashboard()
         <p className="text-slate-300 text-lg font-medium">Recent Appliactions</p>
 
         <div className="w-full flex flex-col gap-4 px-4 mt-5">
-            <DashboardApplicationCard company_name={AppData[AppData.length-1].company_name} role={AppData[AppData.length-1].role} status={AppData[AppData.length-1].status} appliedDate={AppData[AppData.length-1].appliedDate} notes={AppData[AppData.length-1].notes} />
+            {/* <DashboardApplicationCard company_name={AppData[AppData.length-1].company_name} role={AppData[AppData.length-1].role} status={AppData[AppData.length-1].status} appliedDate={AppData[AppData.length-1].appliedDate} notes={AppData[AppData.length-1].notes} />
             <DashboardApplicationCard company_name={AppData[AppData.length-2].company_name} role={AppData[AppData.length-2].role} status={AppData[AppData.length-2].status} appliedDate={AppData[AppData.length-2].appliedDate} notes={AppData[AppData.length-2].notes} />
-            <DashboardApplicationCard company_name={AppData[AppData.length-3].company_name} role={AppData[AppData.length-3].role} status={AppData[AppData.length-3].status} appliedDate={AppData[AppData.length-3].appliedDate} notes={AppData[AppData.length-3].notes} />
+            <DashboardApplicationCard company_name={AppData[AppData.length-3].company_name} role={AppData[AppData.length-3].role} status={AppData[AppData.length-3].status} appliedDate={AppData[AppData.length-3].appliedDate} notes={AppData[AppData.length-3].notes} /> */}
+             {AppData
+        .slice(-3)
+        .reverse()
+        .map((app) => (
+        <DashboardApplicationCard key={app.id} appID={app.id} company_name={app.company_name} role={app.role}
+        status={app.status} appliedDate={app.appliedDate} notes={app.notes}/>
+        ))}
         </div>
         
     </div>

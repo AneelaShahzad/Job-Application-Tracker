@@ -1,7 +1,7 @@
 import {ArrowLeft, X} from "lucide-react"
 import DashboardStatsCards from "../Components/DashboardStatsCards";
 import { useParams ,Link } from "react-router-dom";
-import { useContext, useState } from "react";
+import { useContext, useState  } from "react";
 import { App_context } from "../Contexts/applicationContext";
 import { useNavigate , Navigate} from "react-router-dom";
 function ApplicationDetails()
@@ -16,18 +16,29 @@ function ApplicationDetails()
 
     let req_app=AppData.find((e)=>{ return e.id===id})
 
-    if (!req_app) {
+    // if (!req_app) {
+    // return <Navigate to="/applications" />;
+    // }
+
+    // const [editObj, seteditObj] = useState({
+    // id: req_app.id,
+    // company_name: req_app.company_name,
+    // role: req_app.role,
+    // appliedDate: req_app.appliedDate,
+    // status: req_app.status,
+    // notes: req_app.notes
+    // });
+    const [editObj, seteditObj] = useState({
+    id: req_app?.id,
+    company_name: req_app?.company_name,
+    role: req_app?.role,
+    appliedDate: req_app?.appliedDate,
+    status: req_app?.status,
+    notes: req_app?.notes
+});
+if (!req_app) {
     return <Navigate to="/applications" />;
 }
-
-    const [editObj, seteditObj] = useState({
-    id: req_app.id,
-    company_name: req_app.company_name,
-    role: req_app.role,
-    appliedDate: req_app.appliedDate,
-    status: req_app.status,
-    notes: req_app.notes
-    });
 
     const handleEditStatus=(e)=>{
         console.log('editing status',e.target.value);
@@ -60,10 +71,19 @@ function ApplicationDetails()
     }
     
     function handleDelete(){
-        console.log('deleteig')
-        const updatedArr = AppData.filter((app) => app.id !== id);
-        setAppData(updatedArr);
-        navigate("/applications");
+        // console.log('deleteig')
+        // const updatedArr = AppData.filter((app) => app.id !== id);
+        // setAppData(updatedArr);
+        // navigate("/applications");
+        console.log("Before delete:", AppData);
+
+    const updatedArr = AppData.filter((app) => app.id !== id);
+
+    console.log("After delete:", updatedArr);
+
+    setAppData(updatedArr);
+
+    navigate("/applications");
     }
 
 
