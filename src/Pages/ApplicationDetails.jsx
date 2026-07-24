@@ -62,16 +62,7 @@ function ApplicationDetails()
     function handleDelete(){
         console.log('deleteig')
         const updatedArr = AppData.filter((app) => app.id !== id);
-        // console.log(updatedArr)
-
-        // let n=1;
-        // for(let c of updatedArr){
-        //     c.id = n
-        //     n++;
-        // }
-        // console.log(updatedArr)
         setAppData(updatedArr);
-        // navigate(-1)
         navigate("/applications");
     }
 
