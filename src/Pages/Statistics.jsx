@@ -42,14 +42,13 @@ function Statistics()
             stats_width_val: o_per.toFixed(2)
         }
     ]
-    return <div  className="bg-sky-900 h-[87%] w-full p-7">
-        <h2 className="h-[17%] text-2xl text-slate-50 font-bold">Application Status</h2>
-        <div className="h-[70%] w-2/3 flex flex-col justify-evenly gap-8">
+    return <div  className="bg-sky-900 min-h-screen  w-full p-4 md:p-7">
+        <h2 className="text-xl md:text-2xl text-slate-50 font-bold mb-6">Application Status</h2>
+        <div className="w-full md:w-2/3 flex flex-col gap-6">
             {stats_arr.map((p,idx)=>{
                 return <StatsTable key={idx} stats_name={p.stats_name} stats_width_val={p.stats_width_val} />
             })}
         </div>
-
     </div>
 }
 export default Statistics

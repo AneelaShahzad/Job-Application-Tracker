@@ -18,32 +18,19 @@ function App()
   const location = useLocation();
   const showNavbar = !location.pathname.startsWith("/applicationdetails/");
 
+  return <div className="w-full h-screen">
 
-
-  console.log('hello')
-  return <div className="w-screen h-screen">
-
-  {/* <Navbar SetIsModalOpen={SetIsModalOpen}/> */}
   {showNavbar && (
-        <Navbar SetIsModalOpen={SetIsModalOpen} />
-      )}
+    <Navbar SetIsModalOpen={SetIsModalOpen} />
+  )}
       
-
-
-  {/* <Modal/> */}
-  {/* <AddApp/> */}
-  {/* <DeleteApp/> */}
-
   <Routes>
     <Route path='/' element={<Dashboard/>} />
     <Route path='/applications' element={<Applications/>} />
     <Route path='/applicationdetails/:id' element={<ApplicationDetails/>} />
     <Route path='/Statistics' element={<Statistics/>} />
     <Route path='*' element={<Error/>}/>
-    
-
   </Routes>
-
 
   {IsModalOpen && (<Modal>
       <AddApp SetIsModalOpen={SetIsModalOpen} />

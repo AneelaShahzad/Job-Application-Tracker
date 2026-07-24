@@ -67,8 +67,8 @@ function AddApp(props) {
       <h2 className="text-red-400 text-3xl font-bold text-center text-shadow-2xs text-shadow-black">Please fill all required fields.</h2>)}
 
       <form onSubmit={handleSaveBtn}
-      className="flex flex-col gap-5 p-7 text-blue-900 text-md font-xl">
-      <h2 className="text-2xl font-bold text-sky-900">
+      className="flex flex-col gap-4 p-4 md:p-7 text-blue-900 text-md">
+      <h2 className="text-xl md:text-2xl font-bold text-sky-900">
         Add New Application
       </h2>
 
@@ -76,7 +76,7 @@ function AddApp(props) {
         type="text"
         value={new_app_state.company_name}
         placeholder="Company Name"
-        className="border rounded-lg p-3 outline-none"
+        className="border rounded-lg p-2.5 md:p-3 outline-none"
         onChange={
           (e)=>{
             // console.log(e.target.value)
@@ -144,14 +144,14 @@ function AddApp(props) {
       )}}
       ></textarea>
 
-      <div className="flex justify-end gap-3 mt-2">
+      <div className="flex flex-col md:flex-row justify-end gap-3 mt-2">
         <button type="button" onClick={()=>{props.SetIsModalOpen(false)}}
-        className="px-5 py-2 rounded-lg bg-gray-300">
+        className="w-full md:w-auto px-5 py-2 rounded-lg bg-gray-300">
           Cancel
         </button>
 
         <button type="submit"
-          className="px-5 py-2 rounded-lg bg-sky-900 text-white">
+          className="w-full md:w-auto px-5 py-2 rounded-lg bg-sky-900 text-white">
           Save
         </button>
       </div>

@@ -7,7 +7,6 @@ import { App_context } from "../Contexts/applicationContext"
 function Dashboard()
 {
     const [AppData,setAppData] = useContext(App_context)
-    // const[IsModalOpen,setModalOpen]=useState(false)
     const interviews_no = AppData.filter((app)=>{ return app.status==='Interview'})
     const offers_no = AppData.filter((app)=>{ return app.status==='Offered'})
     const applied_no = AppData.filter((app)=>{ return app.status==='Applied'})
@@ -31,10 +30,8 @@ function Dashboard()
         }
     ];
 
-    // console.log(AppData.length)
-
-    return <div className="bg-sky-900 h-[87%] w-full p-5">
-        <div className="w-full h-[25%] flex flex-row gap-5 justify-center mt-7 mb-6">
+    return <div className="bg-sky-900 min-h-screen w-full p-4 md:p-6">
+        <div className="w-full flex flex-col md:flex-row gap-4 justify-center mt-5 mb-6">
             {dash_stats.map((p,idx)=>{
                 return <DashboardStatsCards key={idx} dash_stats_name={p.dash_stats_name} dash_stats_val={p.dash_stats_val} />
             })}
@@ -43,13 +40,10 @@ function Dashboard()
         
 
 
-        <p className="text-slate-300 text-lg font-medium">Recent Appliactions</p>
+        <p className="text-slate-300 text-base : md:text-lg font-medium">Recent Appliactions</p>
 
-        <div className="w-full flex flex-col gap-4 px-4 mt-5">
-            {/* <DashboardApplicationCard company_name={AppData[AppData.length-1].company_name} role={AppData[AppData.length-1].role} status={AppData[AppData.length-1].status} appliedDate={AppData[AppData.length-1].appliedDate} notes={AppData[AppData.length-1].notes} />
-            <DashboardApplicationCard company_name={AppData[AppData.length-2].company_name} role={AppData[AppData.length-2].role} status={AppData[AppData.length-2].status} appliedDate={AppData[AppData.length-2].appliedDate} notes={AppData[AppData.length-2].notes} />
-            <DashboardApplicationCard company_name={AppData[AppData.length-3].company_name} role={AppData[AppData.length-3].role} status={AppData[AppData.length-3].status} appliedDate={AppData[AppData.length-3].appliedDate} notes={AppData[AppData.length-3].notes} /> */}
-             {AppData
+        <div className="w-full flex flex-col gap-4 px-0 md:px-4 mt-5">
+        {AppData
         .slice(-3)
         .reverse()
         .map((app) => (
