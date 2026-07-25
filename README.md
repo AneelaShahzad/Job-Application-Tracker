@@ -75,5 +75,9 @@ This project helped strengthen my understanding of:
 ⭐ If you found this project useful, consider giving it a star.
 
 ---
+
 ## Connect with me for opportunities and collaborations Through:
 
+Linkedin : https://www.linkedin.com/in/aneela-shahzad-6b7a023b0
+gmail : aneela.techworks@gmail.com
+Github : https://github.com/AneelaShahzad
