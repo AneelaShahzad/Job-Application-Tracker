@@ -78,6 +78,6 @@ This project helped strengthen my understanding of:
 
 ## Connect with me for opportunities and collaborations Through:
 
-Linkedin : https://www.linkedin.com/in/aneela-shahzad-6b7a023b0
-gmail : aneela.techworks@gmail.com
-Github : https://github.com/AneelaShahzad
+*Linkedin : https://www.linkedin.com/in/aneela-shahzad-6b7a023b0
+*gmail : aneela.techworks@gmail.com
+*Github : https://github.com/AneelaShahzad
