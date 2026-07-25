@@ -1,16 +1,79 @@
-# React + Vite
+# 📌 Job Application Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and responsive **Job Application Tracker** built with **React** and **Tailwind CSS** to help users organize, manage, and track their job applications in one place.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+* 📊 Dashboard with application statistics
+* ➕ Add new job applications
+* ✏️ Edit application status and notes
+* 🗑️ Delete applications
+* 🔍 Search applications by company name
+* 🎯 Filter applications by status
+* ↕️ Sort applications by newest or oldest
+* 📈 Statistics page showing application status distribution
+* 💾 Local Storage support (data persists after refresh)
+* 📱 Fully responsive design for mobile and desktop
+* 🚫 Custom 404 page for invalid routes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Built With
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React
+* React Router DOM
+* Tailwind CSS
+* Context API
+* Local Storage API
+* Lucide React Icons
+
+---
+
+## 📂 Project Structure
+
+```
+src/
+│
+├── Components/
+├── Contexts/
+├── Pages/
+├── App.jsx
+├── main.jsx
+└── index.css
+```
+
+---
+
+
+## 🎯 Learning Outcomes
+
+This project helped strengthen my understanding of:
+
+* React Components
+* React Hooks (`useState`, `useContext`, 'useNavigate', 'useParams')
+* React Router
+* Context API
+* State Management
+* Controlled Forms
+* CRUD Operations
+* Search, Filter & Sort Logic
+* Conditional Rendering
+* Local Storage
+* Responsive UI Design with Tailwind CSS
+
+---
+
+## 👩‍💻 Author
+
+**Aneela Shahzad**
+
+
+---
+
+⭐ If you found this project useful, consider giving it a star.
+
+---
+## Connect with me for opportunities and collaborations Through:
+
